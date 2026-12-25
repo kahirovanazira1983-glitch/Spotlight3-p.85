@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight on Russia: Everybody Likes Presents! — 20 Interactive Games</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --secondary: #db2777;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --text: #1e293b;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    margin: 0; padding: 0;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(59, 130, 246, 0.72) 0%, transparent 48%),
+      radial-gradient(circle at 88% 20%, rgba(236, 72, 153, 0.72) 0%, transparent 48%),
+      radial-gradient(circle at 20% 85%, rgba(16, 185, 129, 0.65) 0%, transparent 50%),
+      radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.72) 0%, transparent 50%),
+      linear-gradient(135deg, #3b82f6 0%, #8b5cf6 35%, #ec4899 70%, #f59e0b 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+  .bg-decor {
+    position: fixed;
+    font-size: 3.1rem;
+    opacity: 0.32;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2));
+    animation: floatSlow 7s ease-in-out infinite;
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-16px) rotate(12deg); }
+  }
+
+  header {
+    background: linear-gradient(90deg, #1e3a8a, #6d28d9, #be185d);
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo-area h1 { margin: 0; font-size: 1.45rem; letter-spacing: 0.4px; }
+  .logo-area p { margin: 3px 0 0; font-size: 0.85rem; opacity: 0.95; }
+  .stats-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .badge {
+    background: rgba(255,255,255,0.22);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    backdrop-filter: blur(4px);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .btn-music {
+    background: #fde047; color: #1e293b; border: none;
+    padding: 8px 15px; border-radius: 20px; font-weight: bold;
+    cursor: pointer; transition: transform 0.15s;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  }
+  .btn-music:hover { transform: scale(1.06); }
+
+  nav {
+    display: flex; justify-content: center; gap: 10px;
+    padding: 14px; flex-wrap: wrap;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 3px solid #93c5fd;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    position: relative;
+    z-index: 10;
+  }
+  .tab-btn {
+    padding: 10px 18px; border: 2px solid #93c5fd; border-radius: 14px;
+    font-size: 0.98rem; font-weight: bold; cursor: pointer;
+    background: white; color: #1d4ed8;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { transform: translateY(-2px); border-color: var(--secondary); }
+  .tab-btn.active {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: white; border-color: transparent; transform: translateY(-2px);
+  }
+
+  .container { max-width: 1060px; margin: 24px auto; padding: 0 16px 64px; position: relative; z-index: 5; }
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .games-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 16px;
+  }
+  .game-card {
+    background: rgba(255,255,255,0.97); border-radius: 18px; padding: 18px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.16);
+    border: 3px solid #93c5fd;
+    cursor: pointer; transition: all 0.2s;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .game-card:hover { transform: translateY(-5px); border-color: #fde047; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25); }
+  .game-card.completed { border-color: var(--success); background: #ecfdf5; }
+  .game-num {
+    display: inline-block; background: #dbeafe; color: #1d4ed8;
+    font-weight: bold; padding: 4px 10px; border-radius: 10px; font-size: 0.82rem;
+    margin-bottom: 8px; width: fit-content;
+  }
+  .game-card.completed .game-num { background: #a7f3d0; color: #065f46; }
+  .game-title { font-size: 1.05rem; font-weight: bold; margin: 4px 0; color: #0f172a; }
+  .game-desc { font-size: 0.85rem; color: #475569; margin-bottom: 12px; }
+  .game-stars { font-weight: bold; color: #d97706; font-size: 0.9rem; }
+
+  .play-area {
+    background: rgba(255,255,255,0.98); border-radius: 22px; padding: 24px;
+    box-shadow: 0 12px 34px rgba(0,0,0,0.22);
+    border: 3px solid #93c5fd;
+  }
+  .play-header {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 2px solid #dbeafe; padding-bottom: 14px; margin-bottom: 20px;
+    flex-wrap: wrap; gap: 10px;
+  }
+  .btn-back {
+    background: #eff6ff; border: 2px solid #93c5fd; padding: 8px 16px; border-radius: 12px;
+    font-weight: bold; cursor: pointer; color: #1e40af;
+  }
+  .btn-back:hover { background: #dbeafe; }
+
+  .q-box {
+    background: #f1f5f9; border-radius: 14px; padding: 16px;
+    margin-bottom: 16px; border-left: 5px solid var(--primary);
+  }
+  .q-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; }
+  .options-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .opt-btn {
+    padding: 10px 16px; border: 2px solid #cbd5e1; border-radius: 12px;
+    background: white; font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .opt-btn:hover { border-color: var(--primary); background: #eff6ff; }
+  .opt-btn.correct { background: #d1fae5; border-color: var(--success); color: #065f46; }
+  .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+
+  .word-bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .word-chip {
+    background: #dbeafe; color: #1e40af; padding: 8px 14px;
+    border-radius: 12px; font-weight: bold; cursor: pointer;
+    border: 2px solid #60a5fa; user-select: none;
+  }
+  .word-chip.used { opacity: 0.4; pointer-events: none; }
+  .sentence-slot {
+    min-height: 48px; background: white; border: 2px dashed #3b82f6;
+    border-radius: 12px; padding: 8px; display: flex; flex-wrap: wrap; gap: 8px;
+    align-items: center; margin-bottom: 10px;
+  }
+
+  .btn-action {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: white; border: none; padding: 12px 24px; border-radius: 14px;
+    font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 10px;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+  }
+  .btn-action:hover { opacity: 0.93; transform: translateY(-1px); }
+
+  .cheat-card, .fact-card {
+    background: rgba(255,255,255,0.97); border-radius: 18px; padding: 22px;
+    margin-bottom: 18px; box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+    border: 2px solid #93c5fd;
+  }
+  .cheat-card h3, .fact-card h3 { margin-top: 0; color: var(--primary); }
+  table.vocab-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  table.vocab-table th, table.vocab-table td {
+    border: 1px solid #93c5fd; padding: 10px; text-align: left;
+  }
+  table.vocab-table th { background: #dbeafe; color: #1e40af; }
+  .speak-btn {
+    background: #fde047; border: 1px solid #ca8a04; border-radius: 10px;
+    padding: 5px 10px; cursor: pointer; font-size: 0.88rem; font-weight: 600;
+  }
+  .speak-btn:hover { background: #facc15; }
+
+  .chest-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+    gap: 16px; margin-top: 16px;
+  }
+  .gift-box {
+    background: white; border-radius: 18px; padding: 20px; text-align: center;
+    border: 3px solid #cbd5e1; transition: all 0.2s;
+  }
+  .gift-box.unlocked { border-color: #f59e0b; background: #fef3c7; box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25); }
+  .gift-emoji { font-size: 3.2rem; margin-bottom: 8px; }
+
+  .cert-wrapper {
+    background: linear-gradient(135deg, #ffffff 0%, #fef3c7 50%, #fce7f3 100%);
+    border: 12px double #2563eb; border-radius: 22px;
+    padding: 36px 24px; text-align: center; max-width: 760px; margin: 0 auto;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+  }
+  .cert-title { font-size: 2.1rem; color: #1d4ed8; margin: 0 0 10px; text-transform: uppercase; letter-spacing: 2px; }
+  .cert-input {
+    font-size: 1.4rem; text-align: center; border: none; border-bottom: 3px solid #2563eb;
+    background: transparent; padding: 6px 12px; font-weight: bold; color: #1e293b;
+    width: 82%; max-width: 420px; margin: 14px 0;
+  }
+  .letter-box {
+    background: #fef3c7; border: 2px dashed #d97706; border-radius: 14px;
+    padding: 16px; margin-top: 12px; line-height: 1.7;
+  }
+  @media print {
+    header, nav, .no-print, .bg-decor { display: none !important; }
+    body { background: white; }
+    .cert-wrapper { box-shadow: none; border: 10px double #2563eb; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-decor" style="top:14%; left:4%;">🎁</div>
+<div class="bg-decor" style="top:28%; right:5%; animation-delay:1.5s;">🎄</div>
+<div class="bg-decor" style="top:65%; left:6%; animation-delay:3s;">🎂</div>
+<div class="bg-decor" style="top:75%; right:7%; animation-delay:4.5s;">❄️</div>
+<div class="bg-decor" style="top:45%; left:48%; animation-delay:2s;">🎈</div>
+<div class="bg-decor" style="top:18%; left:42%; animation-delay:3.8s;">⭐</div>
+
+<header>
+  <div class="logo-area">
+    <h1>🇷🇺 Spotlight on Russia: Everybody Likes Presents!</h1>
+    <p>20 интерактивных игр • Новый год, Дед Мороз и День рождения</p>
+  </div>
+  <div class="stats-bar">
+    <div class="badge">⭐ Звёзды: <span id="starCount">0</span> / 300</div>
+    <div class="badge">🏆 Игр: <span id="completedCount">0</span> / 20</div>
+    <button class="btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: ВЫКЛ</button>
+  </div>
+</header>
+
+<nav>
+  <button class="tab-btn active" onclick="switchTab('games', this)">🎮 20 Игр</button>
+  <button class="tab-btn" onclick="switchTab('cheatsheet', this)">📖 Шпаргалка (RU/EN)</button>
+  <button class="tab-btn" onclick="switchTab('facts', this)">🎄 Факты о праздниках</button>
+  <button class="tab-btn" onclick="switchTab('gifts', this)">🎁 Сундук с подарками</button>
+  <button class="tab-btn" onclick="switchTab('certificate', this)">📜 Сертификат</button>
+</nav>
+
+<div class="container">
+
+  <!-- SECTION: 20 GAMES -->
+  <div id="sec-games" class="section active">
+    <div id="gamesMenu">
+      <div class="games-grid" id="gamesGrid"></div>
+    </div>
+    <div id="gameStage" style="display:none;">
+      <div class="play-area">
+        <div class="play-header">
+          <button class="btn-back" onclick="closeGame()">⬅ Назад к списку игр</button>
+          <h2 id="stageTitle" style="margin:0; font-size:1.3rem;">Игра</h2>
+          <div class="badge" style="background:#fef3c7; color:#b45309;">Награда: +15 ⭐</div>
+        </div>
+        <div id="stageContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: CHEATSHEET -->
+  <div id="sec-cheatsheet" class="section">
+    <div class="cheat-card">
+      <h3>📖 Словарь по странице «4. Everybody likes presents!» (с озвучкой)</h3>
+      <p>Нажми на кнопку 🔊, чтобы прослушать правильное английское произношение!</p>
+      <table class="vocab-table">
+        <tr><th>Английское слово</th><th>Транскрипция / Чтение</th><th>Перевод на русский</th><th>Озвучка</th></tr>
+        <tr><td><b>presents</b></td><td>[ˈpreznts] презентс</td><td>подарки</td><td><button class="speak-btn" onclick="speak('presents')">🔊 Слушать</button></td></tr>
+        <tr><td><b>holiday</b></td><td>[ˈhɒlədeɪ] холидей</td><td>праздник</td><td><button class="speak-btn" onclick="speak('holiday')">🔊 Слушать</button></td></tr>
+        <tr><td><b>New Year</b></td><td>[ˌnjuː ˈjɪə] нью йиэ</td><td>Новый год</td><td><button class="speak-btn" onclick="speak('New Year')">🔊 Слушать</button></td></tr>
+        <tr><td><b>Father Frost</b></td><td>[ˈfɑːðə frɒst] фазэ фрост</td><td>Дед Мороз</td><td><button class="speak-btn" onclick="speak('Father Frost')">🔊 Слушать</button></td></tr>
+        <tr><td><b>Snowmaiden</b></td><td>[ˈsnəʊˌmeɪdn] сноумейдн</td><td>Снегурочка</td><td><button class="speak-btn" onclick="speak('Snowmaiden')">🔊 Слушать</button></td></tr>
+        <tr><td><b>granddaughter</b></td><td>[ˈɡrændɔːtə] грэндотэ</td><td>внучка</td><td><button class="speak-btn" onclick="speak('granddaughter')">🔊 Слушать</button></td></tr>
+        <tr><td><b>parents</b></td><td>[ˈpeərənts] пэрентс</td><td>родители</td><td><button class="speak-btn" onclick="speak('parents')">🔊 Слушать</button></td></tr>
+        <tr><td><b>grandparents</b></td><td>[ˈɡrænpeərənts] грэнпэрентс</td><td>бабушка и дедушка</td><td><button class="speak-btn" onclick="speak('grandparents')">🔊 Слушать</button></td></tr>
+        <tr><td><b>write letters</b></td><td>[raɪt ˈletəz] райт летэз</td><td>писать письма</td><td><button class="speak-btn" onclick="speak('write letters')">🔊 Слушать</button></td></tr>
+        <tr><td><b>toys</b></td><td>[tɔɪz] тойз</td><td>игрушки</td><td><button class="speak-btn" onclick="speak('toys')">🔊 Слушать</button></td></tr>
+        <tr><td><b>computer games</b></td><td>[kəmˈpjuːtə ɡeɪmz] компьютэ геймз</td><td>компьютерные игры</td><td><button class="speak-btn" onclick="speak('computer games')">🔊 Слушать</button></td></tr>
+        <tr><td><b>chocolates</b></td><td>[ˈtʃɒkləts] чоклэтс</td><td>шоколадные конфеты</td><td><button class="speak-btn" onclick="speak('chocolates')">🔊 Слушать</button></td></tr>
+        <tr><td><b>birthday</b></td><td>[ˈbɜːθdeɪ] бёздей</td><td>день рождения</td><td><button class="speak-btn" onclick="speak('birthday')">🔊 Слушать</button></td></tr>
+        <tr><td><b>have a party</b></td><td>[hæv ə ˈpɑːti] хэв э пати</td><td>устраивать вечеринку</td><td><button class="speak-btn" onclick="speak('have a party')">🔊 Слушать</button></td></tr>
+        <tr><td><b>tasty things</b></td><td>[ˈteɪsti θɪŋz] тейсти синз</td><td>вкусняшки (вкусные вещи)</td><td><button class="speak-btn" onclick="speak('tasty things')">🔊 Слушать</button></td></tr>
+      </table>
+    </div>
+
+    <div class="cheat-card">
+      <h3>✅ Помощь по всем упражнениям со страницы</h3>
+      <div class="letter-box">
+        <b>Упражнение 1: Образец письма Деду Морозу (Dear Father Frost)</b>
+        <button class="speak-btn" style="margin-left:8px;" onclick="speak('Dear Father Frost, I would like toys, computer games, chocolates and books for New Year. Thank you very much. Yours, Masha.')">🔊 Озвучить</button><br>
+        Dear Father Frost,<br>
+        I'd like <b>toys, computer games, chocolates</b> and <b>books</b> for New Year.<br>
+        Thank you very much.<br>
+        Yours,<br>
+        <i>(Твоё имя, например: Sasha / Dasha)</i>
+      </div>
+
+      <p style="margin-top:14px;"><b>Упражнение 2: Перевод текста про День рождения</b><br>
+      Все дети любят свои дни рождения, потому что они получают прекрасные подарки и очень весело проводят время. Обычно они устраивают вечеринку дома или в кафе. Их друзья дарят подарки и поют «С днём рождения тебя!». Они все замечательно проводят время: поют песни, танцуют, играют и едят вкусные угощения.</p>
+
+      <p><b>Упражнение 3: Диалог с одноклассником о подарках на День рождения</b><br>
+      — <b>When is your birthday?</b> (Когда твой день рождения?)<br>
+      — <b>In winter / spring / summer / autumn.</b> (Зимой / весной / летом / осенью.)<br>
+      — <b>What presents would you like to get?</b> (Какие подарки ты бы хотел получить?)<br>
+      — <b>I'd like to get toys, books and chocolates.</b> (Я бы хотел получить игрушки, книги и шоколадки.)</p>
+    </div>
+  </div>
+
+  <!-- SECTION: HOLIDAY FACTS -->
+  <div id="sec-facts" class="section">
+    <div class="fact-card">
+      <h3>🎄 Интересные факты о Новом годе и Деде Морозе в России</h3>
+      <ul>
+        <li><b>Родина Деда Мороза — Великий Устюг:</b> Как и написано в учебнике (<i>Veliky Ustyug</i>), официальная сказочная вотчина российского Деда Мороза находится в старинном городе Великий Устюг в Вологодской области. На картинке в учебнике изображён его резной деревянный терем!</li>
+        <li><b>Почта Деда Мороза:</b> В Великом Устюге работает настоящая Почта Деда Мороза — каждый год дети со всей страны и из других стран присылают туда сотни тысяч бумажных и электронных писем.</li>
+        <li><b>Уникальная внучка — Снегурочка:</b> Только у российского Деда Мороза есть постоянная спутница и помощница — внучка Снегурочка (<i>Snowmaiden</i>), которая помогает ему раздавать подарки и водить хороводы вокруг ёлки.</li>
+        <li><b>Новогодняя ёлка и куранты:</b> В России главный зимний волшебник приносит подарки в новогоднюю ночь — с 31 декабря на 1 января, пока бьют Кремлёвские куранты.</li>
+      </ul>
+    </div>
+
+    <div class="fact-card">
+      <h3>🎂 Традиции Дня рождения в России</h3>
+      <ul>
+        <li><b>Песня «Каравай» и «Happy Birthday»:</b> В России на детских днях рождения вместе с международной песней <i>«Happy Birthday to You!»</i> часто водят хоровод и поют традиционную песню «Каравай».</li>
+        <li><b>Угощение для одноклассников:</b> Российские школьники любят приносить в класс конфеты (<i>chocolates</i>) или сладости, чтобы угостить друзей в свой день рождения.</li>
+        <li><b>Загадывание желания:</b> На праздничный торт ставят свечи по числу лет именинника — нужно загадать желание и задуть все свечи разом!</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION: GIFTS -->
+  <div id="sec-gifts" class="section">
+    <div class="cheat-card">
+      <h3>🎁 Мешок с подарками от Деда Мороза!</h3>
+      <p>Проходи игры, зарабатывай звёзды (до 300 ⭐) и открывай праздничные подарки из Великого Устюга!</p>
+      <div class="chest-grid" id="giftsGrid"></div>
+    </div>
+  </div>
+
+  <!-- SECTION: CERTIFICATE -->
+  <div id="sec-certificate" class="section">
+    <div class="cert-wrapper">
+      <div style="font-size:3rem;">🎄🎁🏆🎂❄️</div>
+      <h2 class="cert-title">Certificate of Achievement</h2>
+      <p style="font-size:1.1rem; color:#1e40af;">Настоящим сертификатом награждается</p>
+      <input type="text" class="cert-input" id="studentName" placeholder="Впиши своё имя и фамилию...">
+      <p style="font-size:1.05rem; line-height:1.6;">
+        за блестящее прохождение 20 интерактивных игр по теме<br>
+        <b>«Spotlight on Russia: Everybody Likes Presents!»</b>!
+      </p>
+      <div style="font-size:1.3rem; font-weight:bold; color:#1d4ed8; margin:16px 0;">
+        Собрано звёзд: <span id="certStars">0</span> / 300 ⭐ | Пройдено игр: <span id="certGames">0</span> / 20
+      </div>
+      <p style="font-size:0.9rem; color:#3b82f6;">Дата выдачи: <span id="certDate"></span></p>
+      <button class="btn-action no-print" onclick="window.print()">🖨️ Распечатать / Сохранить в PDF</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// --- AUDIO & FESTIVE MELODY ---
+let completedGames = new Set();
+let musicPlaying = false;
+let audioCtx = null;
+let musicInterval = null;
+
+function initAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+
+function playTone(freq, duration = 0.2, type = 'sine', vol = 0.07) {
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch(e) {}
+}
+
+function playSuccess() {
+  playTone(523.25, 0.12, 'triangle', 0.09);
+  setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.09), 110);
+  setTimeout(() => playTone(783.99, 0.25, 'triangle', 0.09), 220);
+}
+
+function playError() {
+  playTone(210, 0.25, 'sawtooth', 0.05);
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('musicBtn');
+  if (musicPlaying) {
+    clearInterval(musicInterval);
+    musicPlaying = false;
+    btn.textContent = '🎵 Музыка: ВЫКЛ';
+  } else {
+    initAudio();
+    const melody = [
+      659.25, 659.25, 659.25, 659.25, 659.25, 659.25,
+      659.25, 783.99, 523.25, 587.33, 659.25,
+      698.46, 698.46, 698.46, 698.46, 659.25, 659.25,
+      659.25, 587.33, 587.33, 659.25, 587.33, 783.99
+    ];
+    let idx = 0;
+    musicPlaying = true;
+    btn.textContent = '🎶 Музыка: ВКЛ';
+    musicInterval = setInterval(() => {
+      playTone(melody[idx % melody.length], 0.35, 'triangle', 0.038);
+      idx++;
+    }, 380);
+  }
+}
+
+function speak(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-GB';
+    utter.rate = 0.9;
+    window.speechSynthesis.speak(utter);
+  }
+}
+
+// --- 20 GAMES DATA ---
+const gamesData = [
+  {
+    id: 1, title: "Правда или Ложь (Новый год)", desc: "Проверь факты из первого текста про Новый год в России", type: "quiz",
+    questions: [
+      { q: "New Year is a wonderful holiday.", opts: ["True (Правда)", "False (Ложь)"], ans: "True (Правда)" },
+      { q: "Russian children don't get any presents.", opts: ["True (Правда)", "False (Ложь)"], ans: "False (Ложь)" },
+      { q: "Father Frost and Snowmaiden live in Moscow.", opts: ["True (Правда)", "False (Ложь)"], ans: "False (Ложь)" },
+      { q: "Children write letters to Father Frost.", opts: ["True (Правда)", "False (Ложь)"], ans: "True (Правда)" }
+    ]
+  },
+  {
+    id: 2, title: "Кто есть кто в сказке?", desc: "Вопросы о Деде Морозе, Снегурочке и подарках", type: "quiz",
+    questions: [
+      { q: "Where do Father Frost and Snowmaiden live?", opts: ["In Veliky Ustyug", "In London", "In Canberra"], ans: "In Veliky Ustyug" },
+      { q: "Who is Snowmaiden?", opts: ["Father Frost's granddaughter", "Father Frost's sister", "Father Frost's aunt"], ans: "Father Frost's granddaughter" },
+      { q: "Who do children get presents from?", opts: ["Parents, grandparents, friends and Father Frost", "Only from teachers", "Only from pets"], ans: "Parents, grandparents, friends and Father Frost" }
+    ]
+  },
+  {
+    id: 3, title: "Что просят у Деда Мороза?", desc: "Переведи подарки из текста на русский язык", type: "quiz",
+    questions: [
+      { q: "toys", opts: ["игрушки", "книги", "конфеты"], ans: "игрушки" },
+      { q: "computer games", opts: ["настольные игры", "компьютерные игры", "мультфильмы"], ans: "компьютерные игры" },
+      { q: "chocolates", opts: ["мороженое", "шоколадные конфеты", "яблоки"], ans: "шоколадные конфеты" },
+      { q: "books", opts: ["тетради", "книги", "карандаши"], ans: "книги" }
+    ]
+  },
+  {
+    id: 4, title: "Обратный перевод (RU -> EN)", desc: "Вспомни английские слова по теме праздников", type: "quiz",
+    questions: [
+      { q: "Дед Мороз", opts: ["Father Frost", "Snowmaiden", "Grandfather"], ans: "Father Frost" },
+      { q: "Снегурочка", opts: ["Snowman", "Snowmaiden", "Little sister"], ans: "Snowmaiden" },
+      { q: "подарки", opts: ["presents", "parents", "parties"], ans: "presents" },
+      { q: "день рождения", opts: ["holiday", "birthday", "New Year"], ans: "birthday" }
+    ]
+  },
+  {
+    id: 5, title: "Упр. 1: Письмо Деду Морозу", desc: "Заполни пропуски в письме со страницы учебника", type: "quiz",
+    questions: [
+      { q: "Начало письма: ___ Father Frost,", opts: ["Dear", "Hello", "Bye"], ans: "Dear" },
+      { q: "Как вежливо попросить подарок: ___ toys and books...", opts: ["I'd like", "I don't like", "Give me"], ans: "I'd like" },
+      { q: "Для какого праздника подарок: ... ___ New Year.", opts: ["for", "at", "in"], ans: "for" },
+      { q: "Вежливое прощание в конце письма:", opts: ["Thank you very much. Yours, ...", "Good morning!", "Happy birthday!"], ans: "Thank you very much. Yours, ..." }
+    ]
+  },
+  {
+    id: 6, title: "Текст 2: День рождения", desc: "Вопросы по второму тексту на странице", type: "quiz",
+    questions: [
+      { q: "Why do all children love their birthdays?", opts: ["Because they get lovely presents and have fun", "Because they go to school", "Because it is winter"], ans: "Because they get lovely presents and have fun" },
+      { q: "Where do children usually have a birthday party?", opts: ["At home or at a café", "In a shop", "In a kiosk"], ans: "At home or at a café" },
+      { q: "What song do friends sing?", opts: ["Happy birthday to you!", "Jingle Bells!", "Hello, can I help you?"], ans: "Happy birthday to you!" }
+    ]
+  },
+  {
+    id: 7, title: "Что делают на празднике?", desc: "Переведи действия гостей на Дне рождения", type: "quiz",
+    questions: [
+      { q: "sing songs", opts: ["петь песни", "танцевать", "играть в игры"], ans: "петь песни" },
+      { q: "dance", opts: ["прыгать", "танцевать", "рисовать"], ans: "танцевать" },
+      { q: "eat tasty things", opts: ["пить чай", "есть вкусные угощения", "дарить цветы"], ans: "есть вкусные угощения" },
+      { q: "give presents", opts: ["дарить подарки", "писать письма", "открывать двери"], ans: "дарить подарки" }
+    ]
+  },
+  {
+    id: 8, title: "Времена года (Упр. 3)", desc: "Ответь на вопрос «When is your birthday?»", type: "quiz",
+    questions: [
+      { q: "Как сказать «Зимой»?", opts: ["In winter", "In summer", "In spring"], ans: "In winter" },
+      { q: "Как сказать «Весной»?", opts: ["In autumn", "In spring", "In winter"], ans: "In spring" },
+      { q: "Как сказать «Летом»?", opts: ["In summer", "In spring", "In autumn"], ans: "In summer" },
+      { q: "Как сказать «Осенью»?", opts: ["In winter", "In summer", "In autumn"], ans: "In autumn" }
+    ]
+  },
+  {
+    id: 9, title: "Собери фразу о Новом годе", desc: "Расставь слова в правильном порядке", type: "scramble",
+    sentences: [
+      ["New", "Year", "is", "a", "wonderful", "holiday."],
+      ["Everybody", "likes", "presents!"],
+      ["Children", "write", "letters", "to", "Father", "Frost."]
+    ]
+  },
+  {
+    id: 10, title: "Собери фразу о Великом Устюге", desc: "Построй предложения из текста про Деда Мороза", type: "scramble",
+    sentences: [
+      ["Father", "Frost", "lives", "in", "Veliky", "Ustyug."],
+      ["Snowmaiden", "is", "his", "granddaughter."],
+      ["Bring", "them", "presents."]
+    ]
+  },
+  {
+    id: 11, title: "Собери фразу из письма", desc: "Составь предложения для письма Деду Морозу", type: "scramble",
+    sentences: [
+      ["Dear", "Father", "Frost,"],
+      ["I'd", "like", "toys", "and", "books."],
+      ["Thank", "you", "very", "much."]
+    ]
+  },
+  {
+    id: 12, title: "Собери фразу о Дне рождения", desc: "Построй предложения из второго текста", type: "scramble",
+    sentences: [
+      ["All", "children", "love", "their", "birthdays."],
+      ["They", "have", "a", "lot", "of", "fun."],
+      ["Happy", "birthday", "to", "you!"]
+    ]
+  },
+  {
+    id: 13, title: "Собери фразу о вечеринке", desc: "Составь предложения про друзей и угощения", type: "scramble",
+    sentences: [
+      ["They", "usually", "have", "a", "party."],
+      ["Their", "friends", "give", "presents."],
+      ["They", "eat", "tasty", "things."]
+    ]
+  },
+  {
+    id: 14, title: "Вставь пропущенное слово", desc: "Вспомни точные слова из текстов учебника", type: "quiz",
+    questions: [
+      { q: "Russian children love it because they get a lot of ___.", opts: ["presents", "rabbits", "chips"], ans: "presents" },
+      { q: "They usually have a party at home or at a ___.", opts: ["café", "school", "kiosk"], ans: "café" },
+      { q: "They all have a ___ time: they sing songs and dance.", opts: ["wonderful", "cold", "little"], ans: "wonderful" }
+    ]
+  },
+  {
+    id: 15, title: "Семья и близкие в тексте", desc: "Проверь знание слов из темы «Семья» в новогоднем тексте", type: "quiz",
+    questions: [
+      { q: "parents — это ...", opts: ["родители (мама и папа)", "бабушка и дедушка", "друзья"], ans: "родители (мама и папа)" },
+      { q: "grandparents — это ...", opts: ["тётя и дядя", "бабушка и дедушка", "братья и сёстры"], ans: "бабушка и дедушка" },
+      { q: "granddaughter — это ...", opts: ["внучка", "внук", "дочка"], ans: "внучка" },
+      { q: "friends — это ...", opts: ["соседи", "друзья", "учителя"], ans: "друзья" }
+    ]
+  },
+  {
+    id: 16, title: "Найди лишнее слово", desc: "Какое слово не подходит по смыслу?", type: "quiz",
+    questions: [
+      { q: "Выбери лишнее слово:", opts: ["toys", "books", "chocolates", "café"], ans: "café" },
+      { q: "Выбери лишнее слово:", opts: ["sing", "dance", "play", "letter"], ans: "letter" },
+      { q: "Выбери лишнее слово:", opts: ["winter", "spring", "holiday", "summer"], ans: "holiday" },
+      { q: "Выбери лишнее слово:", opts: ["parents", "grandparents", "friends", "presents"], ans: "presents" }
+    ]
+  },
+  {
+    id: 17, title: "Аудирование: Праздничные слова", desc: "Нажми 🔊, послушай слово и выбери правильный вариант", type: "listening",
+    words: [
+      { word: "Father Frost", opts: ["Father Frost", "Snowmaiden", "Grandfather"] },
+      { word: "presents", opts: ["parents", "presents", "parties"] },
+      { word: "birthday", opts: ["holiday", "Sunday", "birthday"] },
+      { word: "chocolates", opts: ["chocolates", "computer games", "tasty things"] }
+    ]
+  },
+  {
+    id: 18, title: "Упр. 4: Открытка ко Дню рождения", desc: "Выбери правильные фразы для поздравительной открытки другу", type: "quiz",
+    questions: [
+      { q: "Как написать «Дорогой друг» на открытке?", opts: ["Dear friend,", "Yours,", "Thank you,"], ans: "Dear friend," },
+      { q: "Главное поздравление на открытке:", opts: ["Happy Birthday!", "Happy New Year!", "Can I help you?"], ans: "Happy Birthday!" },
+      { q: "Как пожелать «Всего наилучшего!»?", opts: ["Best wishes!", "Hello!", "Bye!"], ans: "Best wishes!" }
+    ]
+  },
+  {
+    id: 19, title: "Собери слово по буквам", desc: "Выбери правильное написание английских слов", type: "quiz",
+    questions: [
+      { q: "Как правильно пишется «праздник»?", opts: ["holiday", "holidey", "holliday"], ans: "holiday" },
+      { q: "Как правильно пишется «подарки»?", opts: ["presents", "prezents", "presants"], ans: "presents" },
+      { q: "Как правильно пишется «чудесный»?", opts: ["wonderful", "wanderful", "wonderfull"], ans: "wonderful" },
+      { q: "Как правильно пишется «внучка»?", opts: ["granddaughter", "grandauter", "granddoter"], ans: "granddaughter" }
+    ]
+  },
+  {
+    id: 20, title: "Финальный новогодний супер-квиз!", desc: "Проверь все знания по развороту «Everybody likes presents!»", type: "quiz",
+    questions: [
+      { q: "What is the title of the page?", opts: ["Everybody likes presents!", "A bite to eat!", "Families near and far!"], ans: "Everybody likes presents!" },
+      { q: "Who lives in Veliky Ustyug?", opts: ["Father Frost and Snowmaiden", "Sam and Patti", "Dasha and Stepashka"], ans: "Father Frost and Snowmaiden" },
+      { q: "What do children ask Father Frost to bring?", opts: ["Toys, computer games, chocolates and books", "Sausages, eggs and toast", "Fish and chips"], ans: "Toys, computer games, chocolates and books" },
+      { q: "Where do children usually have a birthday party?", opts: ["At home or at a café", "In Veliky Ustyug", "At school"], ans: "At home or at a café" },
+      { q: "What does 'tasty things' mean?", opts: ["Вкусные угощения / вкусняшки", "Новые игрушки", "Зимние каникулы"], ans: "Вкусные угощения / вкусняшки" }
+    ]
+  }
+];
+
+const giftsData = [
+  { stars: 30, emoji: "🍫", title: "Коробка шоколадных конфет", msg: "Ура! Первый сладкий подарок от Деда Мороза — вкусные шоколадные конфеты (chocolates)!" },
+  { stars: 75, emoji: "📚", title: "Волшебная книга сказок", msg: "Отлично! Красочная книга сказок (a book) из Великого Устюга теперь твоя!" },
+  { stars: 120, emoji: "🧸", title: "Плюшевый мишка", msg: "Супер! Мягкая игрушка (a toy) из мешка Деда Мороза!" },
+  { stars: 180, emoji: "🎮", title: "Супер-игра", msg: "Браво! Новая увлекательная игра (a computer game) в твоей коллекции!" },
+  { stars: 240, emoji: "🎂", title: "Праздничный торт со свечами", msg: "Потрясающе! Огромный торт в честь твоих успехов в английском языке!" },
+  { stars: 300, emoji: "🏆", title: "Главный Кубок Деда Мороза", msg: "ПОБЕДА! Все 300 звёзд собраны! Обязательно распечатай свой именной сертификат!" }
+];
+
+// --- UI RENDERING ---
+function renderMenu() {
+  const grid = document.getElementById('gamesGrid');
+  grid.innerHTML = '';
+  gamesData.forEach(g => {
+    const isDone = completedGames.has(g.id);
+    const card = document.createElement('div');
+    card.className = 'game-card' + (isDone ? ' completed' : '');
+    card.onclick = () => openGame(g.id);
+    card.innerHTML = `
+      <div>
+        <div class="game-num">Игра #${g.id} ${isDone ? '✅' : ''}</div>
+        <div class="game-title">${g.title}</div>
+        <div class="game-desc">${g.desc}</div>
+      </div>
+      <div class="game-stars">${isDone ? 'Выполнено! +15 ⭐' : 'Награда: +15 ⭐'}</div>
+    `;
+    grid.appendChild(card);
+  });
+  updateStats();
+}
+
+function updateStats() {
+  const stars = completedGames.size * 15;
+  document.getElementById('starCount').textContent = stars;
+  document.getElementById('completedCount').textContent = completedGames.size;
+  document.getElementById('certStars').textContent = stars;
+  document.getElementById('certGames').textContent = completedGames.size;
+  renderGifts(stars);
+}
+
+function renderGifts(stars) {
+  const grid = document.getElementById('giftsGrid');
+  grid.innerHTML = '';
+  giftsData.forEach(gift => {
+    const unlocked = stars >= gift.stars;
+    const box = document.createElement('div');
+    box.className = 'gift-box' + (unlocked ? ' unlocked' : '');
+    box.innerHTML = `
+      <div class="gift-emoji">${unlocked ? gift.emoji : '🔒'}</div>
+      <div style="font-weight:bold; margin-bottom:6px;">${unlocked ? gift.title : 'Закрытый подарок'}</div>
+      <div style="font-size:0.85rem; color:#64748b;">Нужно: ${gift.stars} ⭐</div>
+      ${unlocked ? `<button class="btn-action" style="padding:6px 12px; font-size:0.85rem;" onclick="alert('${gift.msg}')">Открыть!</button>` : ''}
+    `;
+    grid.appendChild(box);
+  });
+}
+
+function switchTab(tabName, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + tabName).classList.add('active');
+  btn.classList.add('active');
+  if (tabName === 'games') closeGame();
+}
+
+function closeGame() {
+  document.getElementById('gameStage').style.display = 'none';
+  document.getElementById('gamesMenu').style.display = 'block';
+  renderMenu();
+}
+
+function openGame(id) {
+  const game = gamesData.find(g => g.id === id);
+  document.getElementById('gamesMenu').style.display = 'none';
+  document.getElementById('gameStage').style.display = 'block';
+  document.getElementById('stageTitle').textContent = `Игра #${game.id}: ${game.title}`;
+  const container = document.getElementById('stageContent');
+  container.innerHTML = '';
+
+  let solvedCount = 0;
+  const totalItems = game.type === 'quiz' ? game.questions.length : (game.type === 'scramble' ? game.sentences.length : game.words.length);
+
+  function markItemSolved() {
+    solvedCount++;
+    playSuccess();
+    if (solvedCount >= totalItems) {
+      completedGames.add(game.id);
+      updateStats();
+      const banner = document.createElement('div');
+      banner.style.cssText = 'background:#d1fae5; border:2px solid #10b981; color:#065f46; padding:16px; border-radius:14px; text-align:center; font-weight:bold; font-size:1.1rem; margin-top:16px;';
+      banner.innerHTML = `🎉 Ура! Игра пройдена! Ты получаешь +15 ⭐! <br><button class="btn-action" onclick="closeGame()">К следующим играм ➡</button>`;
+      container.appendChild(banner);
+    }
+  }
+
+  if (game.type === 'quiz') {
+    game.questions.forEach((item) => {
+      const box = document.createElement('div');
+      box.className = 'q-box';
+      box.innerHTML = `<div class="q-text">${item.q}</div>`;
+      const row = document.createElement('div');
+      row.className = 'options-row';
+      let answered = false;
+      item.opts.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (answered) return;
+          if (opt === item.ans) {
+            answered = true;
+            btn.classList.add('correct');
+            speak(opt);
+            markItemSolved();
+          } else {
+            btn.classList.add('wrong');
+            playError();
+          }
+        };
+        row.appendChild(btn);
+      });
+      box.appendChild(row);
+      container.appendChild(box);
+    });
+  } else if (game.type === 'scramble') {
+    game.sentences.forEach((wordsArr, sIdx) => {
+      const box = document.createElement('div');
+      box.className = 'q-box';
+      box.innerHTML = `<div class="q-text">Предложение #${sIdx + 1}: Нажимай на слова по порядку</div>`;
+      const slot = document.createElement('div');
+      slot.className = 'sentence-slot';
+      const bank = document.createElement('div');
+      bank.className = 'word-bank';
+
+      let currentWords = [];
+      let solved = false;
+      const shuffled = [...wordsArr].sort(() => Math.random() - 0.5);
+
+      shuffled.forEach(w => {
+        const chip = document.createElement('span');
+        chip.className = 'word-chip';
+        chip.textContent = w;
+        chip.onclick = () => {
+          if (solved || chip.classList.contains('used')) return;
+          chip.classList.add('used');
+          currentWords.push(w);
+          const placed = document.createElement('span');
+          placed.className = 'word-chip';
+          placed.textContent = w;
+          placed.onclick = () => {
+            if (solved) return;
+            slot.removeChild(placed);
+            chip.classList.remove('used');
+            currentWords.splice(currentWords.indexOf(w), 1);
+          };
+          slot.appendChild(placed);
+
+          if (currentWords.length === wordsArr.length) {
+            if (currentWords.join(' ') === wordsArr.join(' ')) {
+              solved = true;
+              slot.style.borderColor = '#10b981';
+              slot.style.background = '#ecfdf5';
+              speak(wordsArr.join(' '));
+              markItemSolved();
+            } else {
+              playError();
+              slot.style.borderColor = '#ef4444';
+              setTimeout(() => {
+                slot.innerHTML = '';
+                slot.style.borderColor = '#3b82f6';
+                currentWords = [];
+                bank.querySelectorAll('.word-chip').forEach(c => c.classList.remove('used'));
+              }, 700);
+            }
+          }
+        };
+        bank.appendChild(chip);
+      });
+
+      box.appendChild(slot);
+      box.appendChild(bank);
+      container.appendChild(box);
+    });
+  } else if (game.type === 'listening') {
+    game.words.forEach((item, idx) => {
+      const box = document.createElement('div');
+      box.className = 'q-box';
+      box.innerHTML = `<div class="q-text">Задание #${idx + 1}: <button class="speak-btn" onclick="speak('${item.word}')">🔊 Прослушать слово</button></div>`;
+      const row = document.createElement('div');
+      row.className = 'options-row';
+      let answered = false;
+      item.opts.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (answered) return;
+          if (opt === item.word) {
+            answered = true;
+            btn.classList.add('correct');
+            markItemSolved();
+          } else {
+            btn.classList.add('wrong');
+            playError();
+          }
+        };
+        row.appendChild(btn);
+      });
+      box.appendChild(row);
+      container.appendChild(box);
+    });
+  }
+}
+
+document.getElementById('certDate').textContent = new Date().toLocaleDateString('ru-RU');
+renderMenu();
+</script>
+</body>
+</html>
